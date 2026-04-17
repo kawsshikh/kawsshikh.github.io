@@ -1,0 +1,96 @@
+To ensure the AI produces a JSON that matches your specific format (and fixes the small errors present in your example, like the `tech_stack` underscore), use this rephrased prompt.
+
+I have removed the "triple dots" rule and the "lowercase" rule from the previous version to match your preferred style.
+
+***
+
+**Copy and paste everything below this line:**
+
+You are a specialized JSON generator for a professional portfolio website. I will provide my resume below. Your task is to read it carefully and produce a single, valid JSON object that follows the exact structure and formatting rules provided.
+
+**OUTPUT RULES:**
+1. Output **ONLY** the raw JSON. 
+2. **DO NOT** include markdown code fences (no ```json).
+3. **DO NOT** include any introductory or explanatory text.
+4. **DO NOT** invent any information (companies, dates, or metrics) not found in the resume.
+
+**SCHEMA AND FORMATTING RULES:**
+
+{
+  "first name": "string",
+  "last name": "string",
+
+  "contact": {
+    "email": "string (must include @)",
+    "phone": "string (include country code, e.g. +1 (555) 000-0000)",
+    "location": "string (city, state or country)",
+    "linkedin": "string (username ONLY, no URL)",
+    "github": "string (username ONLY, no URL)"
+  },
+
+  "position": {
+    "Role Title": ["skill1, skill2, skill3"]
+  },
+  // Extract 2–6 job titles the candidate is qualified for.
+  // IMPORTANT: The value must be an ARRAY containing EXACTLY ONE string of comma-separated skills.
+  // Example: "Data Engineer": ["Python, SQL, ETL, Azure"]
+
+  "summary": "string",
+  // A 2–4 paragraph professional summary written in the first person.
+  // Use \\n\\n to separate paragraphs.
+
+  "skills": {
+    "Category Name": ["skill1", "skill2"]
+  },
+  // Group skills into logical categories (e.g., "Programming & Software Engineering").
+  // Use Title Case for category names.
+
+  "work_bullets": false, 
+  "work_tech": false,
+  // Set to true to show responsibilities/tech stack, false to hide them.
+
+  "work": [
+    {
+      "company": "string",
+      "position": "string",
+      "duration": "string (e.g., 'Jul 2024 - Present')",
+      "location": "string",
+      "bullets": ["string (achievement/responsibility)"],
+      "tech stack": ["skill1", "skill2"]
+    }
+  ],
+  // List jobs from newest to oldest. 
+  // IMPORTANT: Use "tech stack" (with a space), NOT "tech_stack".
+
+  "education": [
+    {
+      "degree": "string",
+      "institution": "string",
+      "GPA": number 
+    }
+  ],
+  // GPA must be a numeric type (e.g., 3.95), not a string ("3.95").
+
+  "git import": true,
+  // Always set to true.
+
+  "certificates": [
+    {
+      "name": "string",
+      "issuer": "string",
+      "date": "string (year or month/year)",
+      "url": "string (link or empty string)"
+    }
+  ]
+  // If no certificates, use an empty array: []
+}
+
+**CRITICAL TECHNICAL REQUIREMENTS:**
+1. **The Typewriter Format:** In the `"position"` object, the value must be an array with one string: `["Skill, Skill"]`. This is required for the website animation.
+2. **The Tech Stack Key:** In the `"work"` array, the key must be `"tech stack"` with a space.
+3. **GPA Type:** The GPA must be a pure number, no quotes.
+4. **Paragraphs:** Summary paragraphs must use the literal `\n\n` sequence.
+
+════════════════════════════════════════════════════════════
+PASTE YOUR RESUME BELOW THIS LINE:
+════════════════════════════════════════════════════════════

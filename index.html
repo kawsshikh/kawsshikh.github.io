@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kawsshikh | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div id="headerElement" class="header-container"></div>
+    </header>
+
+    <!-- HOME -->
+    <section id="home">
+        <div id="home-container">
+            <div class="glass-card">
+                <div class="name-wrapper">
+                    <div class="salute">Hey! I'm</div>
+                    <div id="fullname"></div>
+                    <div id="role">A Passionate <span id="typeWrite"></span><span id="cursor">|</span></div>
+                </div>
+                <div id="tech-box">Expertise: <span id="tech"></span></div>
+            </div>
+        </div>
+
+        <div id="social">
+            <a id="linkedin" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a id="github" target="_blank"><i class="fa-brands fa-github"></i></a>
+        </div>
+
+        <div id="address">
+            <a href="#" class="contact-item" id="email-link">
+                <span class="info" id="email-hero"></span>
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+            <div class="contact-item">
+                <span class="info" id="phone-hero"></span>
+                <i class="fa-solid fa-phone"></i>
+            </div>
+            <div class="contact-item">
+                <span class="info" id="location-hero"></span>
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+        </div>
+
+        <div id="scroll-hint">
+            <span>Scroll</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-wrapper">
+            <div class="glass-section">
+                <div class="section-header">
+                    <h2 class="section-title">About Me</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div id="about-body">
+                    <div id="summary"></div>
+                    <div class="edu-block">
+                        <h3 class="sub-section-title">Education</h3>
+                        <div id="education"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="section-wrapper">
+            <div class="glass-section">
+                <div class="section-header">
+                    <h2 class="section-title">Skills</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div id="skills-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work">
+        <div class="section-wrapper">
+            <div class="glass-section">
+                <div class="section-header">
+                    <h2 class="section-title">Work Experience</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div id="work-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="section-wrapper">
+            <div class="glass-section">
+                <div class="section-header">
+                    <h2 class="section-title">Projects</h2>
+                    <div class="section-line"></div>
+                    <p class="section-sub">From GitHub</p>
+                </div>
+                <div id="projects-carousel">
+                    <button class="carousel-btn carousel-prev" id="carousel-prev" aria-label="Previous">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div id="carousel-track-wrap">
+                        <div id="carousel-track"></div>
+                    </div>
+                    <button class="carousel-btn carousel-next" id="carousel-next" aria-label="Next">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div id="carousel-dots"></div>
+                <p id="projects-loading" class="projects-status">Fetching GitHub projects...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certificates" style="display:none">
+        <div class="section-wrapper">
+            <div class="glass-section">
+                <div class="section-header">
+                    <h2 class="section-title">Certificates</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div id="cert-grid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="section-wrapper">
+            <div class="glass-section">
+                <div class="section-header">
+                    <h2 class="section-title">Contact</h2>
+                    <div class="section-line"></div>
+                    <p class="section-sub">Let's connect</p>
+                </div>
+                <div id="contact-grid">
+                    <a class="contact-card" id="contact-email-link" href="#">
+                        <div class="contact-card-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="contact-card-body">
+                            <span class="contact-card-label">Email</span>
+                            <span class="contact-card-value" id="contact-email-val"></span>
+                        </div>
+                    </a>
+                    <div class="contact-card">
+                        <div class="contact-card-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div class="contact-card-body">
+                            <span class="contact-card-label">Phone</span>
+                            <span class="contact-card-value" id="contact-phone-val"></span>
+                        </div>
+                    </div>
+                    <a class="contact-card" id="contact-linkedin-link" href="#" target="_blank">
+                        <div class="contact-card-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+                        <div class="contact-card-body">
+                            <span class="contact-card-label">LinkedIn</span>
+                            <span class="contact-card-value" id="contact-linkedin-val"></span>
+                        </div>
+                    </a>
+                    <a class="contact-card" id="contact-github-link" href="#" target="_blank">
+                        <div class="contact-card-icon"><i class="fa-brands fa-github"></i></div>
+                        <div class="contact-card-body">
+                            <span class="contact-card-label">GitHub</span>
+                            <span class="contact-card-value" id="contact-github-val"></span>
+                        </div>
+                    </a>
+                    <div class="contact-card contact-card--location">
+                        <div class="contact-card-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="contact-card-body">
+                            <span class="contact-card-label">Location</span>
+                            <span class="contact-card-value" id="contact-location-val"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

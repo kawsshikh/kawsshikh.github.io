@@ -1,0 +1,156 @@
+{
+  "first name": "Kawsshikh",
+  "last name": "Sajjana Gandla",
+  "contact": {
+    "email": "kawsshikhsajjan7@gmail.com",
+    "phone": "+1 (214) 940-9064",
+    "location": "United States",
+    "linkedin": "kawsshikh",
+    "github": "kawsshikh"
+  },
+  "position":{
+  "Data Engineer": ["Python, SQL, ETL, Azure Data Factory, Azure Databricks, PySpark, AWS Glue"],
+  "Data Analyst": ["SQL, Python, Pandas, NumPy, Exploratory Data Analysis (EDA), A/B Testing, Root-Cause Analysis"],
+  "Business Analyst": ["SQL, Excel, Power BI, Agile/Scrum, Stakeholder Management, Requirement Elicitation, User Stories"],
+  "Cloud Engineer": ["Azure, AWS, GCP, Apache Airflow, Azure Event Hub, Kinesis, Pub/Sub"],
+  "Python Developer": ["Python, FastAPI, Django, OOP, SQLAlchemy, Asyncio, Docker"],
+  "Data Scientist": ["Machine Learning, Statistical Analysis, Data Mining, BERT, NLP, Python, PyTorch"]
+},
+
+"summary": "Versatile Data Engineering professional with over 6 years of experience architecting resilient systems that transform fragmented data into strategic assets. My expertise spans the entire data lifecycle, specializing in the design and deployment of scalable ETL/ELT pipelines, real-time event-driven architectures, and high-performance analytics solutions within Azure and AWS environments.\n\nBy leveraging a deep technical foundation in Python, SQL, and PySpark, I build robust data products using Databricks, Azure Data Factory, and Synapse Analytics. My background extends into developing FastAPI-based microservices, implementing CI/CD automation, and orchestrating complex workflows with Apache Airflow, while utilizing Pandas and NumPy to perform root-cause analysis and drive KPI-focused business decisions.\n\nI hold an MS in Analytics and Data Science from the University of Texas at Dallas with a 3.95 GPA, and I am authorized to work in the U.S.",
+   "skills": {
+"Programming & Software Engineering": ["Python", "SQL", "Git", "FastAPI", "FastAPI-based Microservices", "CI/CD Automation", "Serverless Architectures"],
+"Distributed Computing & Big Data": ["PySpark", "Azure Databricks", "Apache Spark", "Parquet", "Data Lakes (ADLS/S3)", "Azure Event Hub"],
+"Data Modeling & Architecture": ["Star Schema", "Snowflake Schema", "Medallion Architecture", "Azure Synapse Analytics", "Data Warehousing"],
+"ETL/ELT & Orchestration": ["Azure Data Factory", "Apache Airflow", "dbt", "Streamlit", "Real-time Data Services"],
+"Cloud Platforms": ["Azure", "AWS", "Google Cloud", "Azure DevOps", "Docker", "Azure Functions"],
+"Data Analysis & Machine Learning": ["Pandas", "NumPy", "EDA", "Root-Cause Analysis", "Supervised/Unsupervised Learning", "Pattern Recognition", "KPI Reporting"]
+},
+  "work_bullets": false,
+  "work_tech": false,
+  "work": [
+    {
+      "company": "NorthSky Supply LTD",
+      "position": "Data Engineer",
+      "duration": "Jul 2024 - Present",
+      "location": "United States",
+      "bullets": [
+        "Designed and deployed end-to-end Azure Data Factory pipelines ingesting 10M+ records daily from disparate sources into a centralized data warehouse.",
+        "Built NLP-powered classification engine using BERT to auto-tag supplier records, reducing manual effort by 70%.",
+        "Developed interactive Power BI dashboards for real-time supply chain visibility consumed by C-suite stakeholders.",
+        "Established CI/CD workflows in Azure DevOps, cutting deployment time by 40% and eliminating environment drift."
+      ],
+      "tech stack": [
+        "Python",
+        "Azure Data Factory",
+        "Azure Databricks",
+        "Power BI",
+        "Azure DevOps",
+        "BERT"
+      ]
+    },
+    {
+      "company": "Compass Group",
+      "position": "Associate Business Analyst",
+      "duration": "Sep 2022 - May 2024",
+      "location": "United States",
+      "bullets": [
+        "Built SQL-driven reporting pipelines in Azure SQL, reducing report generation time from hours to minutes.",
+        "Automated data ingestion from 15+ vendor APIs using Azure Data Factory, improving data freshness across dashboards.",
+        "Led root-cause analysis on revenue anomalies using Python and Pandas, surfacing $2M in recoverable cost savings.",
+        "Coordinated cross-functional sprints in Azure DevOps ensuring on-time delivery of analytics features."
+      ],
+      "tech stack": [
+        "Azure Data Factory",
+        "Python",
+        "Azure DevOps",
+        "Azure SQL",
+        "SQL"
+      ]
+    },
+    {
+      "company": "Nokia (via LTI Mindtree)",
+      "position": "Cloud Engineer",
+      "duration": "Jun 2021 - Jul 2022",
+      "location": "India",
+      "bullets": [
+        "Architected a real-time telemetry pipeline using Azure Event Hub and Azure Functions, processing 500K+ events/hour.",
+        "Built and orchestrated multi-stage data workflows with Apache Airflow, improving pipeline reliability and observability.",
+        "Integrated Azure Data Lake as a scalable storage layer, enabling efficient querying via Azure Synapse Analytics.",
+        "Delivered executive Power BI reports on network performance metrics, directly supporting SLA reviews."
+      ],
+      "tech_stack": [
+        "Azure Synapse Analytics",
+        "Apache Airflow",
+        "Azure Data Lake",
+        "Azure Event Hub",
+        "Azure Functions",
+        "Power BI"
+      ]
+    },
+    {
+      "company": "BlueSky Inventions",
+      "position": "Data Engineer",
+      "duration": "May 2019 - Apr 2021",
+      "location": "India",
+      "bullets": [
+        "Designed relational and NoSQL database schemas supporting high-throughput transactional workloads.",
+        "Built Tableau and Power BI dashboards to monitor product performance and user engagement metrics.",
+        "Automated ETL workflows using SQL stored procedures, reducing data processing time by 35%.",
+        "Collaborated with product teams to define data contracts and ensure data quality standards."
+      ],
+      "tech_stack": [
+        "SQL",
+        "Tableau",
+        "Power BI",
+        "Relational Databases",
+        "NoSQL"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master of Science in Analytics and Data Science",
+      "institution": "University of Texas at Dallas",
+      "GPA": 3.95
+    },
+    {
+      "degree": "Bachelor of Technology in Communication Engineering",
+      "institution": "National Institute of Technology, Puducherry, India",
+      "GPA": 3.4
+    }
+  ],
+  "git import": true,
+  "certificates": [
+    {
+      "name": "AWS Cloud Practitioner",
+      "issuer": "Amazon",
+      "date": "",
+      "url": ""
+    },
+    {
+      "name": "Business Intelligence and Data Mining",
+      "issuer": "University of Texas at Dallas",
+      "date": "",
+      "url": ""
+    },
+    {
+      "name": "Applied Machine Learning",
+      "issuer": "University of Texas at Dallas",
+      "date": "",
+      "url": ""
+    },
+    {
+      "name": "Google Data Analytics",
+      "issuer": "Google",
+      "date": "",
+      "url": ""
+    },
+    {
+      "name": "Power BI Certification",
+      "issuer": "codebasics.io",
+      "date": "",
+      "url": ""
+    }
+  ]
+}
