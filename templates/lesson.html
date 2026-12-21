@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }} | {{ topic.title }} | {{ site.title }}{% endblock %}
+{% block description %}{{ topic.description }}{% endblock %}
+{% block menu_button %}
+<button id="menu" class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">☰ Lessons</button>
+{% endblock %}
+{% macro pager() %}
+<div class="pager">
+  {% if previous %}<a class="button" href="{{ root }}{{ previous.url }}" title="{{ previous.title }}">❮ Previous</a>
+  {% else %}<a class="button" href="{{ root }}index.html">❮ Home</a>{% endif %}
+  {% if next %}<a class="button" href="{{ root }}{{ next.url }}" title="{{ next.title }}">Next ❯</a>
+  {% else %}<a class="button" href="{{ root }}index.html">All topics ❯</a>{% endif %}
+</div>
+{% endmacro %}
+{% block body %}
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="{{ topic.title }} lessons">
+    {% for chapter in topic.chapters %}
+    {% if chapter.lessons|length > 1 %}<h2>{{ chapter.title }}</h2>{% endif %}
+    <ul{% if chapter.lessons|length == 1 %} class="single"{% endif %}>
+      {% for item in chapter.lessons %}
+      <li><a href="{{ root }}{{ item.url }}"{% if item.url == lesson.url %} aria-current="page"{% endif %}>{{ "Overview" if chapter.lessons|length > 1 and item.title == chapter.title else item.title }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </nav>
+  <main id="main" class="lesson">
+    <h1>{{ lesson.title }}</h1>
+    {{ pager() }}
+    <article>
+{{ lesson.html }}
+    </article>
+    {{ pager() }}
+  </main>
+  {% if lesson.toc|length > 2 %}
+  <aside class="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul>
+      {% for anchor, text in lesson.toc %}
+      <li><a href="#{{ anchor }}">{{ text }}</a></li>
+      {% endfor %}
+    </ul>
+  </aside>
+  {% endif %}
+</div>
+{% endblock %}

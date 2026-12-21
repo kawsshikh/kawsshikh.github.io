@@ -1,101 +1,69 @@
-# Introduction
+# AI Notes
 
-![RAG in one picture: search the files, funnel the right pieces together, and deliver the right gift](.gitbook/assets/01-intro-duty-free-traveler.jpeg)
+A W3Schools-style site for my AI guides. Every page is generated from the Markdown in [`content/`](content/). There is no HTML to edit.
 
-## What is RAG?
+**Read it at [kawsshikh.github.io](https://kawsshikh.github.io/)**
 
-Have you ever uploaded a file to an LLM and asked questions about it? If you did, you've already done RAG by hand:
+## Add a topic
 
-- **Retrieval:** You had hundreds of files, but you picked the one most likely to contain the answer.
-- **Augmentation:** You uploaded that file with your question, adding it to the prompt as extra context.
-- **Generation:** The LLM read it and answered based on what it found.
+1. Put a Markdown file in `content/`, for example `content/ai-agents.md`. On GitHub: open `content/`, then **Add file → Upload files**.
+2. Commit to `main`.
 
-That's Retrieval-Augmented Generation. A real RAG system does the same thing automatically, across thousands of documents, in milliseconds. It's also more precise: instead of a whole file, it finds the exact paragraphs (called chunks) that answer your question.
+GitHub Actions rebuilds the site, and the topic appears in the top bar, on the home page and in search.
 
-## The Story: Everyone Wants Something From Your Trip
+| In your Markdown | On the site |
+| --- | --- |
+| `# Title` | The topic (or chapter) title |
+| Each `## Heading` | A lesson with its own page, in the sidebar |
+| `###` and below | Headings inside the lesson |
+| `> 💡`, `> ⚠️`, `> 🎁` or `> [!NOTE]` | Colored callout boxes |
+| `- [ ] item` | A checklist that remembers what's ticked |
 
-![Family members sending gift requests in different formats to a traveler's phone](.gitbook/assets/02-story-family-requests.jpeg)
+### Bigger topics
 
-You're going on your first business trip, all expenses paid. You tell the whole family (Mom, Dad, your sister, your brother, and your partner) and ask what they'd like you to bring back. "Just send me what you want, and I'll get it."
+Use a folder, with one file per chapter. Number the files to set their order, and keep images inside the folder:
 
-You never said how to send it, so everyone does it their own way:
+```text
+content/
+  rag/
+    01-introduction.md
+    02-phase-1-ingestion-and-indexing.md
+    images/
+```
 
-- Mom emails a Word document with her list (matcha powder, a silk scarf), then sends the same list on WhatsApp, just in case.
-- Dad sends an Excel sheet comparing whisky prices, because of course he does.
-- Your sister drops a link to the exact sunscreen she wants.
-- Your brother sends a PDF of a store flyer with one item circled: a soccer ball.
-- Your partner texts:
+Links between `.md` files and to images work the same on GitHub and on the site. Files and folders starting with `_` are ignored, which is handy for drafts.
 
-> "I know you aren't very good with surprises, and I'm fed up with your dumb souvenirs. For this trip, just gift me an Apple Watch Series 11. That will be good."
+### Optional settings
 
-Five people, five formats, plus gift hints from past birthdays buried somewhere in your phone.
+Put any of these at the very top of a Markdown file, between `---` lines:
 
-![The traveler in a duty-free shop trying to remember who asked for which gift](.gitbook/assets/03-story-what-did-mom-want.jpeg)
+```text
+---
+topic: RAG
+description: How Retrieval-Augmented Generation works.
+---
+```
 
-Fast-forward to the end of the trip. You're in a duty-free shop, 20 minutes before boarding, and you want to ask one question, "What did Mom want?", and get the right answer instantly.
-
-That's the problem RAG solves.
-
-## Why Not Just Upload Everything?
-
-![A long airport security line while an agent with a megaphone calls passengers forward](.gitbook/assets/04-tsa-line.jpeg)
-
-Picture the airport the day you fly out. The TSA line is strictly single file: 10,000 passengers for 100 flights. Your flight boards first, but you and 19 others got stuck in traffic and are scattered between positions 8,000 and 9,000. Nobody can skip ahead, so your plane can't leave, and every flight behind it backs up. (In a fantasy world, of course. In real life, don't expect anyone to wait for you unless you're a VVIP.)
-
-An LLM has the same problem. It can only process a limited amount of text (tokens) at once. Dump every message, document, and spreadsheet into one prompt, and the model either hits that limit or misses the answer buried at "position 9,000". It's also slow and expensive to reread everything for every question.
-
-The fix: a TSA agent walks down the line calling "Flight 212, boarding now!" and pulls just the 20 of you to the front. RAG does the same: break the documents into small chunks, find only the ones relevant to the question, and send just those to the model.
-
-> 💡 Bonus: Documents are fetched at question time, so when Mom texts "Actually, skip the scarf," the AI knows as soon as that message is synced. No retraining required.
-
-## When Not to Use RAG
-
-RAG isn't the answer to everything. If only Mom had sent a list, you'd just read it. Before you build a pipeline, check whether something simpler fits:
-
-| Your situation | Better fit | Why |
+| Setting | What it sets | Default |
 | --- | --- | --- |
-| A few short documents that rarely change | Put them straight into the prompt | They fit, so there's nothing to search |
-| You want a different tone, style, or format | Better prompting first, then fine-tuning | These change how the model behaves; RAG changes what it knows |
-| Totals and counts across all your data | A database or spreadsheet query | They need every row, not the best few chunks |
-| Live values, like stock levels or flight status | An API call | An indexed copy is already out of date |
-| Lots of changing or private documents, and answers that need sources | RAG ✅ | This is what it's built for |
+| `topic` | Topic name | The folder name, or the title of a single file |
+| `description` | Text in the home page box (about 3 lines show) | The first paragraph |
+| `topic_order` | Position among topics, as a number | Alphabetical |
+| `title` | Chapter title | The `#` heading |
+| `order` | Position among chapters, as a number | File name |
+| `split: false` | Keeps the whole file on one page | Each `##` becomes a page |
 
-These aren't either/or. Many real systems use RAG for documents and a database or API for everything else.
+The site name, front-page introduction and links are in [`site.toml`](site.toml).
 
-## RAG Roadmap
+## Preview on your computer
 
-![RAG pipeline: Phase 1 ingestion and indexing in 6 steps, Phase 2 retrieval and generation in 8 steps](.gitbook/assets/05-rag-pipeline-map.jpeg)
+```text
+pip install -r requirements.txt
+python build.py --serve
+```
 
-A RAG system works in two phases. Phase 1 prepares your knowledge before anyone asks a question. Phase 2 uses it to answer each question as it comes in.
+Then open <http://localhost:8000>.
 
-Let's go through the steps one by one and see how each one makes the RAG system better.
+## First-time setup
 
-### Phase 1: Ingestion & Indexing (Offline)
-
-Before anyone asks a question, we prepare the knowledge.
-
-| Step | What it does | Family version |
-| --- | --- | --- |
-| 1.1 Gather | Collect data from every source | Collect every message, file, and link |
-| 1.2 Parse | Turn files into readable text | Open each one and read it |
-| 1.3 Clean & Label | Remove noise, add tags | Cross out clutter, add sticky notes |
-| 1.4 Chunk | Split into small pieces | One request per card |
-| 1.5 Embed | Turn meaning into numbers | Understand what each card means |
-| 1.6 Store & Index | Save for fast search | File the cards so you can find them fast |
-
-### Phase 2: Retrieval & Generation (Live)
-
-Every time someone asks a question, we find the right pieces and answer from them.
-
-| Step | What it does | Family version |
-| --- | --- | --- |
-| 2.1 Question | Receive whatever the user types | "mom stuff??" |
-| 2.2 Query Processing | Check it, then rewrite it | Work out what you really meant |
-| 2.3 Embed the Question | Turn the question into numbers | Put it on the same map as the cards |
-| 2.4 Filter & Search | Narrow down, then search two ways | Only look at the right person's cards |
-| 2.5 Fuse | Merge the two result lists | Pick what's high on both shortlists |
-| 2.6 Rerank | Read the best candidates closely | Tell the request from the complaint |
-| 2.7 Top-K | Keep only the best few | Eat just enough at the buffet |
-| 2.8 Generate the Answer | Answer from those pieces, with sources | Buy only what's on the list |
-
-**[Start with Phase 1: Ingestion & Indexing →](phase-1-ingestion-and-indexing.md)**
+In the repository on GitHub, go to **Settings → Pages** and set **Source** to **GitHub Actions**. After that, every push to `main` publishes the site.

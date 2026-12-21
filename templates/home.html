@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ site.title }} by {{ site.author }}{% endblock %}
+{% block body %}
+<main id="main" class="home">
+  <section class="intro">
+    <h1>{{ site.headline }}</h1>
+    <p class="role">{{ site.role }}</p>
+    <p>{{ site.intro }}</p>
+    {% if site.email %}<p>{{ site.contact }} <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>{% endif %}
+
+  </section>
+  <section aria-labelledby="topics">
+    <h2 id="topics">Topics</h2>
+    <ul class="cards">
+      {% for t in topics %}
+      <li>
+        <a class="card" href="{{ t.lessons[0].url }}">
+          <h3>{{ t.title }}</h3>
+          <p>{{ t.description }}</p>
+          <span>{{ t.lessons|length }} lesson{{ "" if t.lessons|length == 1 else "s" }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+</main>
+{% endblock %}

@@ -71,7 +71,7 @@ Why hashes, not "last modified" dates? Dates change when a file is re-saved, cop
 
 ## 1.2 Parse
 
-![A machine turning letters, spreadsheets, web pages, and chats into one common format](.gitbook/assets/06-parse-common-format.jpeg)
+![A machine turning letters, spreadsheets, web pages, and chats into one common format](images/06-parse-common-format.jpeg)
 
 Open Mom's Word doc or your brother's PDF in Notepad and you'll see gibberish. Every file type packs its data differently. It's like getting letters in five languages: before you can compare them, you translate each into a common language, without losing which parts were headings, lists, or tables. That translation is parsing.
 
@@ -118,7 +118,7 @@ A common pattern: a fast parser for simple files, a heavy one only for scans and
 
 ## 1.3 Clean & Label
 
-![Crossing out clutter on documents with a red marker and adding sticky-note labels](.gitbook/assets/07-clean-and-label.jpeg)
+![Crossing out clutter on documents with a red marker and adding sticky-note labels](images/07-clean-and-label.jpeg)
 
 Every request is now plain text. But Mom's list ends with "Sent from my iPhone", your brother's flyer repeats the club's address on every page, and Dad forwarded the whisky list twice. You'd naturally do two things:
 
@@ -170,7 +170,7 @@ Three ways to create labels: rules (folder or file names; free but needs tidy so
 
 ## 1.4 Chunk
 
-![Scissors splitting Apple from Watch: one partner gives an apple, the other wanted the watch](.gitbook/assets/08-chunk-apple-vs-watch.jpeg)
+![Scissors splitting Apple from Watch: one partner gives an apple, the other wanted the watch](images/08-chunk-apple-vs-watch.jpeg)
 
 Remember uploading one file to an LLM? You had thousands of files, but you saw them as separate pieces and picked the one most likely to have the answer. Step one is chunking; step two is retrieval.
 
@@ -262,7 +262,7 @@ Now both vector search and keyword search can connect it to "What did Mom want?"
 
 ## 1.5 Embed
 
-![An alien holding up a picture of a glass of water so its meaning is understood](.gitbook/assets/09-embed-alien-water.jpeg)
+![An alien holding up a picture of a glass of water so its meaning is understood](images/09-embed-alien-water.jpeg)
 
 Say you've perfected every human language. An alien lands in your backyard and says: "bIQ." You've never heard it. You freeze, it stares, and a few minutes later it collapses. First contact, ruined.
 
@@ -316,7 +316,7 @@ Each entry stores three things: the vector (to search by meaning), the chunk tex
 
 ### Indexes: Finding Jerry
 
-![Finding Jerry three ways: Flat checks everyone, IVF narrows by region, HNSW moves through layers](.gitbook/assets/10-index-flat-ivf-hnsw.jpeg)
+![Finding Jerry three ways: Flat checks everyone, IVF narrows by region, HNSW moves through layers](images/10-index-flat-ivf-hnsw.jpeg)
 
 Plot twist: your trip isn't a holiday. It's a classified operation to find Jerry, and you have no other information.
 
@@ -355,4 +355,3 @@ Back to our 10 points: if (98, 10) lands in a cluster IVF doesn't search, IVF an
 
 Your knowledge is ready. Now a question comes in: "What did Mom want?" Let's see how RAG finds the answer before your flight boards. ✈️
 
-**[Continue to Phase 2: Retrieval & Generation →](phase-2-retrieval-and-generation.md)**

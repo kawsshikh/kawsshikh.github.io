@@ -24,7 +24,7 @@ The question is the one thing you don't control. Users make typos, use slang, as
 
 ## 2.2 Query Processing
 
-![A personal shopper reading a private message aloud to a shopkeeper while the traveler objects](.gitbook/assets/11-query-processing-private-messages.jpeg)
+![A personal shopper reading a private message aloud to a shopkeeper while the traveler objects](images/11-query-processing-private-messages.jpeg)
 
 You've just finished a very stressful job and want some rest before your flight, so you hire a personal shopper at duty-free and hand them your phone. They're brilliant and very eager to please. The shopkeeper asks, "What did their partner text them?" The shopper happily reads the whole message out loud. Nobody told them to stick to the gift part.
 
@@ -155,7 +155,7 @@ Embed the processed question from 2.2 (the rewritten, standalone version), not t
 
 ## 2.4 Filter & Search
 
-![Comparing two nearly identical watches in a duty-free display, one of them on sale](.gitbook/assets/12-filter-search-two-watches.jpeg)
+![Comparing two nearly identical watches in a duty-free display, one of them on sale](images/12-filter-search-two-watches.jpeg)
 
 Remember, your partner was specific: "Apple Watch Series 11." The duty-free catalog also lists the Series 10 at 20% off.
 
@@ -198,7 +198,7 @@ Running both and combining the results is called hybrid search. Each one makes i
 
 ## 2.5 Fuse
 
-![Two gift shortlists that both rank the stand mixer second](.gitbook/assets/13-fuse-stand-mixer.jpeg)
+![Two gift shortlists that both rank the stand mixer second](images/13-fuse-stand-mixer.jpeg)
 
 Two friends are getting married. You know the bride; your partner knows the groom. You each make a gift shortlist:
 
@@ -244,7 +244,7 @@ Same with the watch: keyword search ranks "Series 11" first, vector search ranks
 
 ## 2.6 Rerank
 
-![Search sees two similar gift messages; rerank reads them closely and picks the watch](.gitbook/assets/14-search-vs-rerank.jpeg)
+![Search sees two similar gift messages; rerank reads them closely and picks the watch](images/14-search-vs-rerank.jpeg)
 
 Your partner sent two messages:
 
@@ -330,7 +330,7 @@ The fix: put the strongest chunks at the edges and the weakest in the middle. Fo
 
 ## 2.8 Generate the Answer
 
-![The family at the airport happily opening the right gifts](.gitbook/assets/15-generate-happy-family.jpeg)
+![The family at the airport happily opening the right gifts](images/15-generate-happy-family.jpeg)
 
 Everything so far was about one thing: handing the LLM the right few chunks and a clear question. Now the personal shopper finally gets the shopping list. But even a great shopper needs instructions: buy only what's on the list; if something's not on it, tell me instead of improvising.
 
@@ -422,10 +422,9 @@ Measure each step before you fix anything. The slow part often isn't the one you
 | Top-K | Eat just enough at the buffet 🍽️ | Fewer, better chunks, strongest at the edges |
 | Generate the Answer | Buy only what's on the list | Answer from the context, cite it, or say "I don't know" |
 
-## Ready, but Is It Reliable?
+### Ready, but Is It Reliable?
 
 The system is ready, but is it reliable? The decisions you made along the way may be backed by logic and experience, but is there any evidence that the system is reliable enough to be the face of your company?
 
 To find out, you need to test it. So next, let's learn how to evaluate a RAG system.
 
-**[Continue to Evaluation →](evaluation.md)**

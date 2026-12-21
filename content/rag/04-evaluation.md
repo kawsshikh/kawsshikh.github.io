@@ -13,7 +13,7 @@ By testing the remote and the TV separately, you stop guessing and only fix the 
 
 Testing the remote and the TV is the heart of it, but it's not the whole job. You also need a manual to test against, a few stress tests (what happens when someone sits on the remote?), a real person to double-check the results, and a way to keep checking once the TV is mounted on the wall. Here's the full workflow, and we'll walk through each step below:
 
-![RAG evaluation workflow in six steps, from golden dataset to CI/CD gate and production telemetry](.gitbook/assets/16-evaluation-workflow.jpeg)
+![RAG evaluation workflow in six steps, from golden dataset to CI/CD gate and production telemetry](images/16-evaluation-workflow.jpeg)
 
 1. Golden Dataset: write the manual.
 2. Retrieval Eval: test the remote.
