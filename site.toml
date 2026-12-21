@@ -1,12 +1,20 @@
 # Site-wide text and links. Everything else comes from content/.
 title = "AI Notes"
 author = "Kawsshikh"
-headline = "Hi, I'm Kawsshikh"
-role = "AI systems enthusiast"
+
+# Front page
+greeting = "Hey! I'm"
+role = "an AI Enthusiast"
 intro = """
 These are the notes I've been making for myself over the years. \
 Thanks to Gemini and Claude, I've finally structured them into a website \
 where more enthusiasts can read them."""
-contact = "I'm excited to work on any project that deals with AI. Contact me at"
+topics_heading = "Notes for..."
+
+# Footer
+contact = "I'm open to work. Contact:"
 email = "kawsshikhsajjan7@gmail.com"
+phone = "+12149409064"
+
+linkedin = "https://linkedin.com/in/kawsshikh"
 github = "https://github.com/kawsshikh"

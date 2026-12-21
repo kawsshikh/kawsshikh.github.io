@@ -7,11 +7,13 @@
   <meta name="description" content="{% block description %}{{ site.intro }}{% endblock %}">
   <script>
     document.documentElement.dataset.theme = (() => {
-      try { if (localStorage.theme) return localStorage.theme; } catch {}
-      return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      try { return localStorage.theme || "light"; } catch { return "light"; }
     })();
   </script>
   <link rel="icon" href="{{ static }}icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap">
   <link rel="stylesheet" href="{{ static }}style.css">
   <link rel="stylesheet" href="{{ static }}code.css">
   <script src="{{ static }}site.js" data-root="{{ root }}" defer></script>
@@ -19,7 +21,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="{{ root }}index.html">{{ site.title }}</a>
+    <a class="brand" href="{{ root }}index.html">{{ site.author }}</a>
     <div class="search" role="search">
       <input id="search" type="search" placeholder="Search lessons" aria-label="Search lessons" autocomplete="off">
       <div id="results" class="results" hidden></div>
@@ -28,6 +30,7 @@
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
     </button>
   </header>
+  {% block topic_bar %}
   <nav class="topic-bar" aria-label="Topics">
     {% block menu_button %}{% endblock %}
     <div class="topic-links">
@@ -36,10 +39,14 @@
       {% endfor %}
     </div>
   </nav>
+  {% endblock %}
   {% block body %}{% endblock %}
   <footer class="site-footer">
-    <span>{{ site.title }} by {{ site.author }}</span>
-    {% if site.github %}<a href="{{ site.github }}">GitHub</a>{% endif %}
+    <p>{{ site.contact }}
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      {% if site.phone %}<span aria-hidden="true">|</span> <a href="tel:{{ site.phone }}">{{ site.phone }}</a>{% endif %}
+
+    </p>
   </footer>
 </body>
 </html>
