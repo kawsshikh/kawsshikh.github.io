@@ -3,8 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{{ site.title }}{% endblock %}</title>
-  <meta name="description" content="{% block description %}{{ site.intro }}{% endblock %}">
+  {% set page_title %}{% block title %}{% endblock %}{% endset %}
+  {% set page_description %}{% block description %}{% endblock %}{% endset %}
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_description }}">
+  <meta name="author" content="{{ site.author }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ page_description }}">
+  <meta property="og:url" content="{{ canonical }}">
+  {% set share_image = lesson.image if lesson is defined and lesson.image else topics|map(attribute="lessons")|sum(start=[])|map(attribute="image")|select|first %}
+  {% if share_image %}
+  <meta property="og:image" content="{{ site.url }}{{ share_image }}">
+  {% endif %}
+  <meta name="twitter:card" content="{{ "summary_large_image" if share_image else "summary" }}">
+  {% if site.google_verification %}
+  <meta name="google-site-verification" content="{{ site.google_verification }}">
+  {% endif %}
+  <script type="application/ld+json">{{ structured_data }}</script>
   <script>
     document.documentElement.dataset.theme = (() => {
       try { return localStorage.theme || "light"; } catch { return "light"; }
@@ -13,7 +31,7 @@
   <link rel="icon" href="{{ static }}icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="{{ static }}style.css">
   <link rel="stylesheet" href="{{ static }}code.css">
   <script src="{{ static }}site.js" data-root="{{ root }}" defer></script>
@@ -21,9 +39,9 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="{{ root }}index.html">{{ site.author }}</a>
+    <a class="brand" href="{{ root or "./" }}">{{ site.author }}</a>
     <div class="search" role="search">
-      <input id="search" type="search" placeholder="Search lessons" aria-label="Search lessons" autocomplete="off">
+      <input id="search" type="search" placeholder="Search the notes" aria-label="Search the notes" autocomplete="off">
       <div id="results" class="results" hidden></div>
     </div>
     <button id="theme" class="icon-button" type="button" aria-label="Switch between light and dark">
@@ -41,12 +59,22 @@
   </nav>
   {% endblock %}
   {% block body %}{% endblock %}
-  <footer class="site-footer">
-    <p>{{ site.contact }}
-      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-      {% if site.phone %}<span aria-hidden="true">|</span> <a href="tel:{{ site.phone }}">{{ site.phone }}</a>{% endif %}
-
-    </p>
-  </footer>
+  <button id="chat-open" class="chat-button" type="button" aria-haspopup="dialog" aria-controls="chat" aria-label="Send me a message">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+  </button>
+  <div id="chat" class="chat" role="dialog" aria-labelledby="chat-title" hidden>
+    <div class="chat-head">
+      <h2 id="chat-title">Message {{ site.author }}</h2>
+      <button id="chat-close" class="icon-button" type="button" aria-label="Close">✕</button>
+    </div>
+    <form id="chat-form" data-key="{{ site.message_key }}" data-email="{{ site.email }}" data-site="{{ site.title }}">
+      <label>Your name <input name="name" autocomplete="name" required maxlength="100"></label>
+      <label>Your email <input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+      <label>Message <textarea name="message" rows="5" required maxlength="5000"></textarea></label>
+      <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="button" type="submit">Send</button>
+      <p id="chat-status" class="chat-status" role="status"></p>
+    </form>
+  </div>
 </body>
 </html>

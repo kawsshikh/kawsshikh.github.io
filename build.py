@@ -5,6 +5,7 @@
 
 Each folder (or single .md file) directly inside content/ is a topic.
 Each .md file in a topic folder is a chapter, and each "##" heading is a lesson.
+A subfolder is a section of the sidebar: its index.md comes first, then its other files.
 """
 
 import argparse
@@ -26,6 +27,7 @@ from markdown_it import MarkdownIt
 from markdown_it.token import Token
 from markupsafe import Markup
 from mdit_py_plugins.tasklists import tasklists_plugin
+from PIL import Image
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
@@ -128,9 +130,15 @@ class Lesson:
     title: str
     tokens: list
     source: Path
-    url: str = ""
+    url: str = ""  # without .html: GitHub Pages serves rag/fuse.html at rag/fuse
     toc: list = field(default_factory=list)
     html: str = ""
+    description: str = ""
+    image: str = ""
+
+    @property
+    def file(self):
+        return f"{self.url}index.html" if self.url.endswith("/") else f"{self.url}.html"
 
 
 @dataclass
@@ -140,6 +148,14 @@ class Chapter:
     meta: dict
     lessons: list
     anchors: dict = field(default_factory=dict)  # GitHub anchor -> (lesson, id)
+    folder: str = ""  # subfolder of the topic that holds the file, if any
+
+
+@dataclass
+class Section:
+    """A heading in the sidebar with the lessons under it."""
+    title: str
+    lessons: list
 
 
 @dataclass
@@ -149,14 +165,36 @@ class Topic:
     description: str
     order: float
     chapters: list
+    full_name: str = ""
+    story: str = ""
+    stage: str = ""  # step of the learning path on the home page, from front matter "stage:"
+    cover: str = ""  # picture for the home page card, from front matter "cover:" or the first image
 
     @property
     def lessons(self):
         return [lesson for chapter in self.chapters for lesson in chapter.lessons]
 
+    @property
+    def sections(self):
+        """Sidebar groups: one per subfolder, and one per file that isn't in a subfolder."""
+        sections, folder = [], None
+        for chapter in self.chapters:
+            if chapter.folder and chapter.folder == folder:
+                sections[-1].lessons.extend(chapter.lessons)
+            else:
+                named = not chapter.folder or is_index(chapter.source)
+                title = chapter.title if named else title_from_name(chapter.folder)
+                sections.append(Section(title, list(chapter.lessons)))
+            folder = chapter.folder
+        return sections
+
+
+def is_index(path):
+    return path.stem.lower() in ("readme", "index")
+
 
 def natural_key(path):
-    if path.stem.lower() in ("readme", "index"):
+    if is_index(path):
         return (0, [])
     return (1, [(0, int(p), "") if p.isdigit() else (1, 0, p) for p in re.split(r"(\d+)", path.name.lower()) if p])
 
@@ -198,13 +236,27 @@ def load_chapter(path):
     return Chapter(title, path, meta, lessons)
 
 
-def first_paragraph(topic_lessons):
+def take_description(lesson):
+    """Remove and return a hidden `<!-- description: ... -->` line, if the lesson has one."""
+    for i, token in enumerate(lesson.tokens):
+        if token.type == "html_block":
+            match = re.fullmatch(r"\s*<!--\s*description:\s*(.*?)\s*-->\s*", token.content, re.S | re.I)
+            if match:
+                del lesson.tokens[i]
+                return " ".join(match[1].split())
+    return ""
+
+
+def first_paragraph(topic_lessons, limit=200):
     for lesson in topic_lessons:
         for i, token in enumerate(lesson.tokens):
             if token.type == "paragraph_open" and token.level == 0:
                 text = plain_text(lesson.tokens[i + 1])
                 if len(text) > 30:
-                    return text if len(text) <= 200 else text[:200].rsplit(" ", 1)[0] + "…"
+                    if len(text) > limit:
+                        text = text[:limit].rsplit(" ", 1)[0].rstrip(",;:")
+                        text += "" if text.endswith((".", "!", "?")) else "…"
+                    return text
     return ""
 
 
@@ -212,13 +264,25 @@ def load_topic(path):
     if path.is_dir():
         files = [p for p in path.rglob("*.md")
                  if not any(part.startswith(("_", ".")) for part in p.relative_to(path).parts)]
-        files.sort(key=lambda p: [natural_key(Path(part)) for part in p.relative_to(path).parts])
     else:
         files = [path]
     chapters = [load_chapter(p) for p in files if p.read_text(encoding="utf-8-sig").strip()]
     if not chapters:
         return None
-    chapters.sort(key=lambda c: c.meta.get("order", float("inf")))  # stable: ties keep file order
+
+    # "order" ranks a file among its neighbors; in an index.md it ranks the whole folder.
+    orders = {c.source.parent if is_index(c.source) else c.source: c.meta.get("order", float("inf"))
+              for c in chapters}
+
+    def position(chapter):
+        steps = [p for p in reversed([chapter.source, *chapter.source.parents]) if path in p.parents]
+        return [(-1 if is_index(p) else orders.get(p, float("inf")), natural_key(p)) for p in steps]
+
+    if path.is_dir():
+        for chapter in chapters:
+            parts = chapter.source.relative_to(path).parts
+            chapter.folder = parts[0] if len(parts) > 1 else ""
+        chapters.sort(key=position)
 
     def from_meta(key):
         return next((c.meta[key] for c in chapters if c.meta.get(key)), "")
@@ -232,12 +296,21 @@ def load_topic(path):
         order=next((c.meta["topic_order"] for c in chapters if "topic_order" in c.meta), ""),
         chapters=chapters,
     )
+    topic.full_name = from_meta("full_name")
+    topic.stage = from_meta("stage")
+    cover = next((c for c in chapters if c.meta.get("cover")), None)
+    if cover:
+        topic.cover = posixpath.normpath(posixpath.join(cover.source.parent.relative_to(path.parent).as_posix(), cover.meta["cover"]))
+    topic.story = next((c.meta["story"] for c in chapters if c.meta.get("story", "").lower() not in ("", "false", "no", "off")), "")
     topic.description = from_meta("description") or first_paragraph(topic.lessons)
 
-    used = {"index"}
+    # A lesson can't share its name with an image folder: rag/images would open the folder.
+    used = {"index"} | ({p.name.lower() for p in path.iterdir() if p.is_dir()} if path.is_dir() else set())
     for i, lesson in enumerate(topic.lessons):
-        page = "index" if i == 0 else unique(url_slug(lesson.title, f"lesson-{i + 1}"), used)
-        lesson.url = f"{topic.slug}/{page}.html"
+        page = "" if i == 0 else unique(url_slug(lesson.title, f"lesson-{i + 1}"), used)
+        lesson.url = f"{topic.slug}/{page}"
+        lesson.description = (take_description(lesson) or first_paragraph([lesson], 155)
+                              or f"{lesson.title}: {topic.description}")
     return topic
 
 
@@ -321,9 +394,29 @@ class Site:
         self.content, self.out = content, out
         self.config = tomllib.loads((ROOT / "site.toml").read_text(encoding="utf-8"))
         self.topics = load_topics(content)
+        self.stages = self.make_stages()
         self.chapters = {c.source.resolve(): c for t in self.topics for c in t.chapters}
         self.env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True,
                                trim_blocks=True, lstrip_blocks=True)
+
+    def make_stages(self):
+        """Group topics into the learning-path steps listed in site.toml, in that order."""
+        stages = [dict(stage, number=i + 1, topics=[]) for i, stage in enumerate(self.config.get("stages", []))]
+        by_name = {name.lower(): stage for stage in stages for name in (stage.get("id", ""), stage["title"]) if name}
+        others = {"id": "more", "title": "More notes", "about": "", "planned": [], "number": None, "topics": []}
+        for topic in self.topics:
+            stage = by_name.get(topic.stage.lower())
+            if topic.stage and not stage:
+                warn(topic.chapters[0].source, f'stage "{topic.stage}" is not one of the stages in site.toml')
+            (stage or others)["topics"].append(topic)
+        for stage in stages:  # a planned topic disappears once its notes are written
+            written = {name.lower() for t in stage["topics"] for name in (t.title, t.full_name) if name}
+            stage["planned"] = [name for name in stage.get("planned", []) if name.lower() not in written]
+        if others["topics"]:
+            stages.append(others)
+        # Topic bar, search and "Start reading" follow the path order too
+        self.topics = [t for stage in stages for t in stage["topics"]]
+        return stages
 
     def resolve(self, link, lesson):
         """Rewrite a link or image path from the Markdown so it works on the site."""
@@ -342,7 +435,7 @@ class Site:
                     page, anchor = found
                 else:
                     warn(lesson.source, f"no heading matches the link {link}")
-            url = quote(posixpath.relpath(page.url, here))
+            url = quote(posixpath.relpath(page.url, here)) + ("/" if page.url.endswith("/") else "")
             return f"{url}#{quote(anchor)}" if anchor else url
 
         if not target.exists():
@@ -363,6 +456,7 @@ class Site:
                     child.attrSet("href", self.resolve(child.attrGet("href") or "", lesson))
                 elif child.type == "image":
                     child.attrSet("src", self.resolve(child.attrGet("src") or "", lesson))
+                    self.size_image(child, lesson)
                     if images:
                         child.attrSet("loading", "lazy")
                     images += 1
@@ -372,18 +466,88 @@ class Site:
                 token.content = self.fix_html(token.content, lesson)
         lesson.html = Markup(MD.renderer.render(lesson.tokens, MD.options, {}))
 
+    def size_image(self, image, lesson):
+        """Add width and height so the page doesn't jump while images load."""
+        src = image.attrGet("src")
+        if urlsplit(src).scheme or src.startswith("/"):
+            return
+        url = posixpath.normpath(posixpath.join(posixpath.dirname(lesson.url), src))
+        path = self.content / unquote(url)
+        try:
+            with Image.open(path) as picture:
+                width, height = picture.size
+        except OSError:  # missing, or a format without pixels such as SVG
+            return
+        image.attrSet("width", str(width))
+        image.attrSet("height", str(height))
+        lesson.image = lesson.image or url
+
+    def structured_data(self, topic=None, lesson=None):
+        """Describe the page to search engines (schema.org JSON-LD)."""
+        base = self.config["url"]
+        author = {"@type": "Person", "name": self.config["author"], "url": base,
+                  "sameAs": [self.config[k] for k in ("linkedin", "github") if self.config.get(k)]}
+        website = {"@type": "WebSite", "name": self.config["title"], "url": base}
+        if lesson is None:
+            graph = [website | {"description": self.config["tagline"], "author": author, "inLanguage": "en"}]
+        else:
+            url = base + quote(lesson.url)
+            article = {"@type": "TechArticle", "headline": lesson.title, "description": lesson.description,
+                       "url": url, "mainEntityOfPage": url, "inLanguage": "en", "author": author,
+                       "isPartOf": website, "about": topic.full_name or topic.title}
+            if lesson.image:
+                article["image"] = base + lesson.image
+            trail = [(self.config["title"], base), (topic.title, base + quote(topic.lessons[0].url))]
+            if lesson is not topic.lessons[0]:
+                trail.append((lesson.title, url))
+            graph = [article, {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": i, "name": name, "item": item}
+                for i, (name, item) in enumerate(trail, 1)]}]
+        data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+        return Markup(data.replace("<", "\\u003c"))
+
+    def make_covers(self):
+        """Shrink each topic's picture into a small card image so the home page loads fast."""
+        folder = self.out / STATIC / "covers"
+        folder.mkdir(parents=True, exist_ok=True)
+        for topic in self.topics:
+            source = topic.cover or next((lesson.image for lesson in topic.lessons if lesson.image), "")
+            topic.cover = ""
+            if not source:
+                continue
+            try:
+                with Image.open(self.content / unquote(source)) as picture:
+                    picture = picture.convert("RGB")
+                    picture.thumbnail((480, 480))
+                    picture.save(folder / f"{topic.slug}.webp", quality=80)
+            except OSError:
+                warn(topic.chapters[0].source, f"cover picture {source} can't be opened")
+                continue
+            topic.cover = f"{STATIC}/covers/{topic.slug}.webp"
+
+    def write_sitemap(self):
+        base = self.config["url"]
+        pages = [""] + [quote(lesson.url) for topic in self.topics for lesson in topic.lessons]
+        urls = "".join(f"  <url><loc>{html.escape(base + page)}</loc></url>\n" for page in pages)
+        (self.out / "sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8")
+        (self.out / "robots.txt").write_text(
+            f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
+
     def fix_html(self, content, lesson):
         """Resolve src/href inside raw HTML such as <img src="images/x.png" width="400">."""
         def replace(match):
             return match[1] + html.escape(self.resolve(html.unescape(match[2]), lesson)) + '"'
         return re.sub(r'(<(?:img|a|source|video)\b[^>]*?\s(?:src|href)=")([^"]*)"', replace, content)
 
-    def write(self, url, template, **context):
-        path = self.out / url
+    def write(self, file, template, url="", **context):
+        path = self.out / file
         path.parent.mkdir(parents=True, exist_ok=True)
-        root = "../" * url.count("/")
+        root = "../" * file.count("/")
         page = self.env.get_template(template).render(
-            site=self.config, topics=self.topics, root=root, static=f"{root}{STATIC}/", **context)
+            site=self.config, topics=self.topics, root=root, canonical=self.config["url"] + quote(url),
+            static=f"{root}{STATIC}/", **context)
         path.write_text(page, encoding="utf-8", newline="\n")
 
     def copy_files(self):
@@ -407,7 +571,6 @@ class Site:
             {"t": lesson.title, "c": topic.title, "u": lesson.url, "x": text_of(lesson.tokens)}
             for topic in self.topics for lesson in topic.lessons
         ]
-        # A script rather than JSON, so search also works when opening dist/ from disk.
         (self.out / STATIC / "search-index.js").write_text(
             f"window.SEARCH_INDEX = {json.dumps(index, ensure_ascii=False)};", encoding="utf-8")
 
@@ -423,13 +586,28 @@ class Site:
             lessons = topic.lessons
             for i, lesson in enumerate(lessons):
                 self.render_lesson(lesson)
-                self.write(lesson.url, "lesson.html", topic=topic, lesson=lesson,
+                chapter = next(c for c in topic.chapters if lesson in c.lessons)
+                show_story = i > 0 and chapter.meta.get("story", "").lower() not in ("false", "no", "off")
+                self.write(lesson.file, "lesson.html", url=lesson.url, topic=topic, lesson=lesson,
+                           story=topic.story if show_story else "",
+                           structured_data=self.structured_data(topic, lesson),
                            previous=lessons[i - 1] if i else None,
                            next=lessons[i + 1] if i + 1 < len(lessons) else None)
-        self.write("index.html", "home.html")
+        self.make_covers()
+        self.write("index.html", "home.html", structured_data=self.structured_data(),
+                   lesson_count=sum(len(t.lessons) for t in self.topics), stages=self.stages)
+        self.write_sitemap()
         self.write("404.html", "404.html")
         print(f"Built {len(self.topics)} topic(s), {sum(len(t.lessons) for t in self.topics)} lessons, "
               f"{len(WARNINGS)} warning(s) -> {self.out}")
+
+
+class PreviewHandler(http.server.SimpleHTTPRequestHandler):
+    """Serve pages without .html in the address, as GitHub Pages does."""
+
+    def translate_path(self, path):
+        local = super().translate_path(path)
+        return f"{local}.html" if not os.path.exists(local) and os.path.isfile(f"{local}.html") else local
 
 
 def main():
@@ -440,7 +618,7 @@ def main():
     args = parser.parse_args()
     Site(args.content, args.out).build()
     if args.serve:
-        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=args.out)
+        handler = functools.partial(PreviewHandler, directory=args.out)
         print("Preview: http://localhost:8000 (Ctrl+C to stop)")
         try:
             http.server.ThreadingHTTPServer(("127.0.0.1", 8000), handler).serve_forever()

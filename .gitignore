@@ -1,3 +1,7 @@
 dist/
 __pycache__/
 .venv/
+
+# AI Notes Manager and files it keeps on this computer only
+*.zip
+.backup/

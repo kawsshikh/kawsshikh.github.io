@@ -1,6 +1,9 @@
 ---
 topic: RAG
-description: How AI answers questions from your own documents, step by step.
+full_name: Retrieval-Augmented Generation
+stage: grounding
+story: You're on your first business trip, and five family members have sent gift requests in five formats. Your partner wants an Apple Watch Series 11 (not the Series 10 on sale), Dad wants Lagavulin 16 for under $100, your sister wants an SPF 50 sunscreen, your brother wants a soccer ball, and Mom wants matcha powder (she later said to skip the scarf). An AI assistant has to find the right request for every question, before your flight boards. In Evaluation, a TV that won't turn on stands in for a RAG system giving bad answers: the remote is retrieval, and the TV is generation.
+description: How AI answers questions from your own documents, from chunking and vector search to evaluation.
 ---
 
 # Introduction
@@ -8,6 +11,8 @@ description: How AI answers questions from your own documents, step by step.
 ![RAG in one picture: search the files, funnel the right pieces together, and deliver the right gift](images/01-intro-duty-free-traveler.jpeg)
 
 ## What is RAG?
+
+<!-- description: What is RAG? Retrieval-Augmented Generation explained in plain words: find the right pieces of your documents, then let an LLM answer from them. -->
 
 Have you ever uploaded a file to an LLM and asked questions about it? If you did, you've already done RAG by hand:
 
@@ -18,6 +23,8 @@ Have you ever uploaded a file to an LLM and asked questions about it? If you did
 That's Retrieval-Augmented Generation. A real RAG system does the same thing automatically, across thousands of documents, in milliseconds. It's also more precise: instead of a whole file, it finds the exact paragraphs (called chunks) that answer your question.
 
 ## The Story: Everyone Wants Something From Your Trip
+
+<!-- description: A simple story that explains RAG: five family members, five file formats, and one AI assistant that has to find what each person wants. -->
 
 ![Family members sending gift requests in different formats to a traveler's phone](images/02-story-family-requests.jpeg)
 
@@ -43,6 +50,8 @@ That's the problem RAG solves.
 
 ## Why Not Just Upload Everything?
 
+<!-- description: Why not paste every document into an LLM? Context limits, cost, speed and missed details, and how RAG solves them by sending only relevant chunks. -->
+
 ![A long airport security line while an agent with a megaphone calls passengers forward](images/04-tsa-line.jpeg)
 
 Picture the airport the day you fly out. The TSA line is strictly single file: 10,000 passengers for 100 flights. Your flight boards first, but you and 19 others got stuck in traffic and are scattered between positions 8,000 and 9,000. Nobody can skip ahead, so your plane can't leave, and every flight behind it backs up. (In a fantasy world, of course. In real life, don't expect anyone to wait for you unless you're a VVIP.)
@@ -54,6 +63,8 @@ The fix: a TSA agent walks down the line calling "Flight 212, boarding now!" and
 > 💡 Bonus: Documents are fetched at question time, so when Mom texts "Actually, skip the scarf," the AI knows as soon as that message is synced. No retraining required.
 
 ## When Not to Use RAG
+
+<!-- description: When RAG is the wrong choice: how to decide between RAG, a longer prompt, fine-tuning, a database query and an API call. -->
 
 RAG isn't the answer to everything. If only Mom had sent a list, you'd just read it. Before you build a pipeline, check whether something simpler fits:
 
@@ -68,6 +79,8 @@ RAG isn't the answer to everything. If only Mom had sent a list, you'd just read
 These aren't either/or. Many real systems use RAG for documents and a database or API for everything else.
 
 ## RAG Roadmap
+
+<!-- description: The full RAG pipeline at a glance: 6 ingestion and indexing steps, then 8 retrieval and generation steps, each with a one-line explanation. -->
 
 ![RAG pipeline: Phase 1 ingestion and indexing in 6 steps, Phase 2 retrieval and generation in 8 steps](images/05-rag-pipeline-map.jpeg)
 

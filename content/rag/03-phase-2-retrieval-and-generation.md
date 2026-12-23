@@ -1,10 +1,14 @@
 # Phase 2: Retrieval & Generation (Query & Inference)
 
+<!-- description: How RAG answers a question: an overview of the retrieval and generation phase, and why it has to be both fast and accurate. -->
+
 Phase 1 happened once, ahead of time. Phase 2 happens every single time someone asks a question, and it has to be fast, because your flight is boarding in 20 minutes.
 
 Real users are just as impatient. They expect an answer within seconds. If they don't get one, they start spamming the chatbot with "representative", "live agent", "HUMAN". So a RAG system has to be both quick and accurate to keep them satisfied.
 
 ## 2.1 Question
+
+<!-- description: Real user questions are vague, messy and sometimes hostile. See why a RAG system should never search with the raw question. -->
 
 You prepared everything perfectly. Then you open the chat and, let's be honest, we only type about 10% of what our brain is actually thinking. Here's what that looks like (plus one person who's up to no good):
 
@@ -23,6 +27,8 @@ The question is the one thing you don't control. Users make typos, use slang, as
 - Design for the worst question you'll get, not the best one.
 
 ## 2.2 Query Processing
+
+<!-- description: RAG query processing explained: guardrails, query rewriting, decomposition, multi-query, step-back prompting and HyDE, and when to use each. -->
 
 ![A personal shopper reading a private message aloud to a shopkeeper while the traveler objects](images/11-query-processing-private-messages.jpeg)
 
@@ -128,6 +134,8 @@ Start with rewriting and filters. Add the others only when testing shows a need,
 
 ## 2.3 Embed the Question
 
+<!-- description: Why questions and documents must use the same embedding model, version and settings in RAG, and how a mismatch silently returns wrong results. -->
+
 You only speak English, and you want to cook an authentic Mexican dish from a recipe written entirely in Spanish. So you guess: "Chile" sounds like chilly, so it goes in the fridge 🥶. "Carne" sounds like carnival, so party snacks 🎪. You don't stop cooking. You confidently serve something. It just isn't the dish.
 
 That's what happens when you embed the question with a different model than the chunks. Each model has its own map of meaning. If the vectors happen to have the same number of dimensions, the math still runs: no error, chunks scored and returned with total confidence. They're just the wrong chunks.
@@ -154,6 +162,8 @@ Embed the processed question from 2.2 (the rewritten, standalone version), not t
 - A mismatch doesn't crash anything. It silently returns wrong chunks.
 
 ## 2.4 Filter & Search
+
+<!-- description: Hybrid search for RAG: filter by permissions and metadata first, then combine vector search with BM25 keyword search to find the right chunks. -->
 
 ![Comparing two nearly identical watches in a duty-free display, one of them on sale](images/12-filter-search-two-watches.jpeg)
 
@@ -197,6 +207,8 @@ Running both and combining the results is called hybrid search. Each one makes i
 - Vector search finds meaning; keyword search (BM25) finds exact IDs and model numbers. Use both.
 
 ## 2.5 Fuse
+
+<!-- description: Reciprocal Rank Fusion (RRF) explained with a worked example: how to merge vector and keyword search results by rank instead of score. -->
 
 ![Two gift shortlists that both rank the stand mixer second](images/13-fuse-stand-mixer.jpeg)
 
@@ -244,6 +256,8 @@ Same with the watch: keyword search ranks "Series 11" first, vector search ranks
 
 ## 2.6 Rerank
 
+<!-- description: Reranking in RAG explained: bi-encoders vs. cross-encoders, the retrieve-then-rerank funnel, and how to pick the chunks that answer the question. -->
+
 ![Search sees two similar gift messages; rerank reads them closely and picks the watch](images/14-search-vs-rerank.jpeg)
 
 Your partner sent two messages:
@@ -290,6 +304,8 @@ Why not cross-encode everything? Back to the TSA line: everyone walks through th
 
 ## 2.7 Top-K
 
+<!-- description: How to choose Top-K in RAG: how many chunks to send to the LLM, score thresholds, removing duplicates and the lost-in-the-middle problem. -->
+
 ### How Much to Eat
 
 Your flight's delayed, and the lounge has a free buffet 🍽️. Eat too little, and you're starving mid-flight. Eat too much, and you regret that third plate for hours. Eat just enough, and you board happy.
@@ -329,6 +345,8 @@ The fix: put the strongest chunks at the edges and the weakest in the middle. Fo
 - RAG is for finding and explaining, not counting or totaling across all your data.
 
 ## 2.8 Generate the Answer
+
+<!-- description: How to write a RAG prompt that stays grounded: answer only from context, cite sources, say "I don't know", and keep responses fast. -->
 
 ![The family at the airport happily opening the right gifts](images/15-generate-happy-family.jpeg)
 
@@ -410,6 +428,8 @@ Measure each step before you fix anything. The slow part often isn't the one you
 - Stream answers and run searches in parallel to keep the wait short.
 
 ## Phase 2 Recap
+
+<!-- description: A quick recap of RAG retrieval and generation, from query processing and hybrid search to reranking, Top-K and a grounded answer. -->
 
 | Step | Family version | One-line lesson |
 | --- | --- | --- |

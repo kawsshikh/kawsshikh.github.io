@@ -1,5 +1,7 @@
 # Evaluation
 
+<!-- description: How to evaluate a RAG system in six steps: test retrieval and generation separately, then end to end, with human review and monitoring. -->
+
 It's a pleasant Sunday morning, and you're excited to spend all day watching movies and playing games. Of course, life never quite goes according to plan: you press the power button, and the TV doesn't turn on.
 
 The most rational response is to rush straight to the nearest electronics store and buy a brand-new TV, right? Obviously not. First, you check whether the remote's batteries are dead or the remote itself is broken. Only after ruling out the remote do you check whether the TV is actually the problem.
@@ -23,6 +25,8 @@ Testing the remote and the TV is the heart of it, but it's not the whole job. Yo
 6. CI/CD & Telemetry: re-test after every change, and keep watching once it's live.
 
 ## Step 1: The Golden Dataset (Your System's Manual)
+
+<!-- description: How to build a golden dataset for RAG evaluation: what goes in each entry, a full worked example, and tips for writing good test questions. -->
 
 To test the remote and the TV, you need to know what should happen. That's what the manual is for: press power, and the TV turns on. Press mute, and the sound goes off. If the manufacturer accidentally swapped the wiring for those two buttons, you could press power a thousand times and never see a picture. Without the manual, you wouldn't even know which button was wrong.
 
@@ -71,6 +75,8 @@ A RAG system's manual is the golden dataset: a list of questions, the answers yo
 - Label sources by document or passage, use real questions, and keep the answers current.
 
 ## Step 2: Testing the Remote (Retrieval Eval)
+
+<!-- description: RAG retrieval evaluation: context recall, context precision, MRR and nDCG explained simply, plus what to fix when the scores are low. -->
 
 You point the remote at the TV and press power. Two things can go wrong. The signal might not reach the TV at all. Or you might accidentally press five buttons at once, and the TV gets power, mute, volume up, input, and channel 7 all at the same time.
 
@@ -171,6 +177,8 @@ Recall and precision cover most of what you need. If you want to go further, the
 - Break scores down by question type, then use the symptoms to find which step of the pipeline to fix.
 
 ## Step 3: Testing the TV (Generation Eval)
+
+<!-- description: RAG generation evaluation: measure faithfulness, answer relevancy and correctness, catch hallucinations, and use an LLM as a judge safely. -->
 
 The remote works. You've tested it: press power, and the signal arrives clean. But the TV still misbehaves. Sometimes it shows the right channel with the wrong subtitles. Sometimes it plays a different show entirely. Once, it added a laugh track that was never in the episode.
 
@@ -290,6 +298,8 @@ It works well, but judges have habits worth knowing:
 
 ## Step 4: End-to-End & Adversarial Testing
 
+<!-- description: End-to-end and adversarial testing for RAG: noise sensitivity, hallucination rate, prompt injection, data leaks and red teaming. -->
+
 The remote passed its test. The TV passed its test. So you sit down for your Sunday movie marathon, and… the picture freezes every time someone opens the fridge. Your little brother presses three buttons at once. The cat sits on the remote. The neighbor's remote, on the same frequency, keeps changing your channel.
 
 Testing parts on their own isn't enough. This step does two things:
@@ -393,6 +403,8 @@ Two numbers matter here:
 
 ## Step 5: Human-in-the-Loop Audit
 
+<!-- description: Why RAG evaluation still needs people: which answers to review, a simple scoring rubric, and how to check an LLM judge against humans. -->
+
 Every test passes. The signal is clean, the picture is sharp, the meter says the colors are perfect. Then Grandma sits down, squints at the screen, and says, "Why is everyone so orange?"
 
 She's right. The machine measured what it was told to measure. It took a human to notice what actually looked wrong.
@@ -477,6 +489,8 @@ A human audit is only useful if it changes something:
 - Every finding should change something: the golden dataset, the judge, the rubric, or the pipeline.
 
 ## Step 6: CI/CD Gate & Production Telemetry
+
+<!-- description: Keep a RAG system reliable after launch: CI/CD quality gates, request tracing, latency, cost, user feedback signals and drift alerts. -->
 
 The TV works. It's mounted on the wall, the family loves it, and movie night is a success. Job done?
 
@@ -617,6 +631,8 @@ Every bug you find makes the manual a little thicker, and the system a little ha
 - Every production failure becomes a new golden dataset question, closing the loop.
 
 ## Tools That Can Help
+
+<!-- description: Popular RAG evaluation and monitoring tools compared: Ragas, DeepEval, Langfuse, Arize Phoenix, promptfoo, garak, PyRIT and DeepTeam. -->
 
 You don't have to build all of this yourself. A few well-known options:
 

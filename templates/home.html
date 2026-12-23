@@ -1,17 +1,77 @@
 {% extends "base.html" %}
-{% block title %}{{ site.author }} | {{ site.title }}{% endblock %}
+{% block title %}{{ site.search_title }}{% endblock %}
+{% block description %}{{ site.tagline }} Free notes by {{ site.author }} on {{ topics|map(attribute="title")|join(", ") }}.{% endblock %}
 {% block topic_bar %}{% endblock %}
 {% block body %}
 <main id="main" class="home">
   <section class="hero">
-    <div class="glass hero-card">
-      <h1>
-        <span class="greeting">{{ site.greeting }}</span>
-        <span class="name">{{ site.author }},</span>
-        <span class="role">{{ site.role }}</span>
-      </h1>
-      <p>{{ site.intro }}</p>
+    <div class="hero-inner">
+      <h1>{{ site.title }}</h1>
+      <p class="tagline">{{ site.tagline }}</p>
+      {% if site.invite %}<p class="invite">{{ site.invite }}</p>{% endif %}
+
+      <div class="hero-actions">
+        <a class="button" href="{{ topics[0].lessons[0].url }}">Start reading</a>
+        {% if site.invite_button %}<button type="button" class="button ghost" data-open-chat>{{ site.invite_button }}</button>{% endif %}
+
+      </div>
+      <p class="stats">{{ topics|length }} topic{{ "" if topics|length == 1 else "s" }} <span aria-hidden="true">·</span> {{ lesson_count }} lessons <span aria-hidden="true">·</span> Free to read</p>
     </div>
+  </section>
+  <section class="path" aria-labelledby="path-title">
+    <div class="path-head">
+      <h2 id="path-title">Learning path</h2>
+      <p>New to AI? Start at step 1 and work down. Already know the basics? Jump to any step.</p>
+      <nav class="steps" aria-label="Steps">
+        {% for stage in stages %}<a href="#{{ stage.id }}"{% if not stage.topics %} class="empty"{% endif %}>{% if stage.number %}<b>{{ stage.number }}</b>{% endif %}{{ stage.title }}</a>{% endfor %}
+
+      </nav>
+    </div>
+    <ol class="stages">
+      {% for stage in stages %}
+      <li id="{{ stage.id }}" class="stage{% if not stage.topics %} empty{% endif %}">
+        <span class="marker" aria-hidden="true">{{ stage.number or "+" }}</span>
+        <div class="stage-body">
+          <h3>{% if stage.number %}<span class="visually-hidden">Step {{ stage.number }}: </span>{% endif %}{{ stage.title }}</h3>
+          {% if stage.about %}<p class="stage-about">{{ stage.about }}</p>{% endif %}
+
+          {% if stage.topics %}
+          <ul class="cards">
+            {% for t in stage.topics %}
+            <li>
+              <a class="card" href="{{ t.lessons[0].url }}">
+                {% if t.cover %}<img class="cover" src="{{ t.cover }}" alt="" width="720" height="405" loading="lazy">
+                {% else %}<span class="cover blank" aria-hidden="true">{{ t.title[:3] }}</span>{% endif %}
+
+                <div class="card-body">
+                  <h4>{{ t.title }}</h4>
+                  {% if t.full_name %}<span class="full-name">{{ t.full_name }}</span>{% endif %}
+
+                  <span class="about-topic">{{ t.description }}</span>
+                  <span class="count">{{ t.lessons|length }} lesson{{ "" if t.lessons|length == 1 else "s" }} <span aria-hidden="true">→</span></span>
+                </div>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          {% if stage.planned %}
+          <p class="planned"><span>{{ "Coming soon" if stage.topics else "Notes coming soon" }}:</span>
+            {% for name in stage.planned %}<span class="chip">{{ name }}</span>{% endfor %}</p>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  <section id="about" class="about">
+    <h2>About me</h2>
+    <p>I'm {{ site.author }}, an {{ site.role }}. {{ site.about }}</p>
+    <p>{{ site.contact }}
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      {% if site.phone %}<span aria-hidden="true">|</span> <a href="tel:{{ site.phone }}">{{ site.phone }}</a>{% endif %}
+
+    </p>
     <div class="social">
       {% if site.linkedin %}<a href="{{ site.linkedin }}" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M3 9h4v12H3zM5 3a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 5 3zm4.5 6h3.8v1.7c.6-1 1.9-2 3.8-2 4 0 4.9 2.5 4.9 5.9V21h-4v-5.700c0-1.500 0-3.200-2-3.200s-2.500 1.500-2.500 3.100V21h-4z"/></svg></a>{% endif %}
 
@@ -19,19 +79,6 @@
 
     </div>
   </section>
-  <section class="topics" aria-labelledby="topics">
-    <h2 id="topics">{{ site.topics_heading }}</h2>
-    <ul class="cards">
-      {% for t in topics %}
-      <li>
-        <a class="glass card" href="{{ t.lessons[0].url }}">
-          <h3>{{ t.title }}</h3>
-          <p>{{ t.description }}</p>
-          <span>{{ t.lessons|length }} lesson{{ "" if t.lessons|length == 1 else "s" }}</span>
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
-  </section>
+  <a id="to-about" class="to-about" href="#about">Scroll for About me <span aria-hidden="true">↓</span></a>
 </main>
 {% endblock %}

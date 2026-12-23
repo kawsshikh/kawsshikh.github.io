@@ -2,4 +2,5 @@ Jinja2==3.1.6
 linkify-it-py==2.2.3
 markdown-it-py==4.4.0
 mdit-py-plugins==0.8.0
+Pillow==13.0.0
 Pygments==2.21.0

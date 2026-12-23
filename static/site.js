@@ -36,6 +36,63 @@ if (sidebar) {
 const activeTopic = document.querySelector(".topic-links .active");
 if (activeTopic) activeTopic.parentElement.scrollLeft = activeTopic.offsetLeft - 120;
 
+// Hide the "About me" pill once that section is on screen
+const pill = $("to-about");
+if (pill) {
+  new IntersectionObserver(([entry]) => pill.classList.toggle("hidden", entry.isIntersecting), { threshold: 0.15 })
+    .observe($("about"));
+}
+
+// Message bubble
+const chat = $("chat");
+const chatButton = $("chat-open");
+const chatForm = $("chat-form");
+const chatStatus = $("chat-status");
+const showChat = (open) => {
+  chat.hidden = !open;
+  chatButton.setAttribute("aria-expanded", open);
+  (open ? chatForm.elements.name : chatButton).focus();
+};
+chatButton.addEventListener("click", () => showChat(chat.hidden));
+document.querySelectorAll("[data-open-chat]").forEach((b) => b.addEventListener("click", () => showChat(true)));
+$("chat-close").addEventListener("click", () => showChat(false));
+chat.addEventListener("keydown", (e) => { if (e.key === "Escape") showChat(false); });
+chatForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const { key, email, site } = chatForm.dataset;
+  const fields = Object.fromEntries(new FormData(chatForm));
+  if (!key) {  // no form service set up: hand over to the visitor's email app
+    location.href = `mailto:${email}?subject=${encodeURIComponent(`Message from ${fields.name} via ${site}`)}`
+      + `&body=${encodeURIComponent(fields.message)}`;
+    return;
+  }
+  const send = chatForm.querySelector("[type=submit]");
+  send.disabled = true;
+  chatStatus.textContent = "Sending…";
+  try {
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        ...fields,
+        botcheck: fields.botcheck ? true : "",
+        access_key: key,
+        subject: `New message from ${fields.name} via ${site}`,
+        from_name: site,
+        page: location.href,
+      }),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) throw new Error(result.message || response.statusText);
+    chatForm.reset();
+    chatStatus.textContent = `Thanks, ${fields.name}! Your message was sent. I'll reply to ${fields.email}.`;
+  } catch {
+    chatStatus.textContent = `Sorry, it didn't send. Please email me at ${email}.`;
+  } finally {
+    send.disabled = false;
+  }
+});
+
 // Copy buttons on code
 for (const pre of document.querySelectorAll("article pre")) {
   const box = document.createElement("div");

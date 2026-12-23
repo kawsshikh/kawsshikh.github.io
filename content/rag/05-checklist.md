@@ -4,6 +4,8 @@ split: false
 
 # Checklist
 
+<!-- description: A complete RAG checklist you can tick off: ingestion, chunking, embeddings, retrieval, reranking, generation, evaluation and monitoring. -->
+
 ## The Complete RAG Checklist
 
 ### Phase 1: Before any question

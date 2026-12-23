@@ -1,31 +1,43 @@
 {% extends "base.html" %}
-{% block title %}{{ lesson.title }} | {{ topic.title }} | {{ site.title }}{% endblock %}
-{% block description %}{{ topic.description }}{% endblock %}
+{% block title %}{{ lesson.title }} | {% if topic.full_name %}{{ topic.full_name }} ({{ topic.title }}){% else %}{{ topic.title }}{% endif %}{% endblock %}
+{% block description %}{{ lesson.description }}{% endblock %}
+{% block og_type %}article{% endblock %}
 {% block menu_button %}
 <button id="menu" class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">☰ Lessons</button>
 {% endblock %}
 {% macro pager() %}
 <div class="pager">
   {% if previous %}<a class="button" href="{{ root }}{{ previous.url }}" title="{{ previous.title }}">❮ Previous</a>
-  {% else %}<a class="button" href="{{ root }}index.html">❮ Home</a>{% endif %}
+  {% else %}<a class="button" href="{{ root or "./" }}">❮ Home</a>{% endif %}
   {% if next %}<a class="button" href="{{ root }}{{ next.url }}" title="{{ next.title }}">Next ❯</a>
-  {% else %}<a class="button" href="{{ root }}index.html">All topics ❯</a>{% endif %}
+  {% else %}<a class="button" href="{{ root or "./" }}">All topics ❯</a>{% endif %}
 </div>
 {% endmacro %}
 {% block body %}
 <div class="layout">
   <nav id="sidebar" class="sidebar" aria-label="{{ topic.title }} lessons">
-    {% for chapter in topic.chapters %}
-    {% if chapter.lessons|length > 1 %}<h2>{{ chapter.title }}</h2>{% endif %}
-    <ul{% if chapter.lessons|length == 1 %} class="single"{% endif %}>
-      {% for item in chapter.lessons %}
-      <li><a href="{{ root }}{{ item.url }}"{% if item.url == lesson.url %} aria-current="page"{% endif %}>{{ "Overview" if chapter.lessons|length > 1 and item.title == chapter.title else item.title }}</a></li>
+    {% for section in topic.sections %}
+    {% if section.lessons|length > 1 %}<h2>{{ section.title }}</h2>{% endif %}
+    <ul{% if section.lessons|length == 1 %} class="single"{% endif %}>
+      {% for item in section.lessons %}
+      <li><a href="{{ root }}{{ item.url }}"{% if item.url == lesson.url %} aria-current="page"{% endif %}>{{ "Overview" if section.lessons|length > 1 and item.title == section.title else item.title }}</a></li>
       {% endfor %}
     </ul>
     {% endfor %}
   </nav>
   <main id="main" class="lesson">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ root or "./" }}">{{ site.title }}</a> ›
+      {% if lesson.url == topic.lessons[0].url %}{{ topic.title }}{% else %}<a href="{{ root }}{{ topic.lessons[0].url }}">{{ topic.title }}</a> › {{ lesson.title }}{% endif %}
+
+    </nav>
     <h1>{{ lesson.title }}</h1>
+    {% if story %}
+    <details class="story-so-far">
+      <summary>The story so far</summary>
+      <p>{{ story }}</p>
+    </details>
+    {% endif %}
     {{ pager() }}
     <article>
 {{ lesson.html }}

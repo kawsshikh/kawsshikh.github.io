@@ -1,20 +1,77 @@
 # Site-wide text and links. Everything else comes from content/.
 title = "AI Notes"
 author = "Kawsshikh"
+url = "https://kawsshikh.github.io/"
 
-# Front page
-greeting = "Hey! I'm"
-role = "an AI Enthusiast"
-intro = """
+# Landing page
+tagline = "A detailed description of each AI concept, tool and framework."
+# Shown on its own line under the tagline, with a button that opens the message bubble
+invite = "I will be happy if anyone wants to collaborate to make this site a dedicated place to learn AI."
+invite_button = "Collaborate with me"
+search_title = "AI Notes: AI concepts, tools and frameworks explained"
+
+# About me
+role = "AI Enthusiast"
+about = """
 These are the notes I've been making for myself over the years. \
 Thanks to Gemini and Claude, I've finally structured them into a website \
 where more enthusiasts can read them."""
-topics_heading = "Notes for..."
-
-# Footer
-contact = "I'm open to work. Contact:"
+contact = "Have any excited projects that you feel, I will be best fit?. Contact:"
 email = "kawsshikhsajjan7@gmail.com"
 phone = "+12149409064"
-
 linkedin = "https://linkedin.com/in/kawsshikh"
 github = "https://github.com/kawsshikh"
+
+# Message bubble: access key from web3forms.com (safe to publish).
+# Leave empty to make the bubble open the visitor's email app instead.
+message_key = "2405fa40-3d8a-45f0-9dd9-1d50695a2fe9"
+
+# Paste the code from Google Search Console here to verify the site
+google_verification = ""
+
+# ---------- Learning path on the home page ----------
+# Stages appear in this order. A topic joins a stage with "stage: <id>" in its
+# front matter. "planned" names show as "Coming soon" until a topic with that
+# name is written. Topics with no stage go in "More notes" at the end.
+
+[[stages]]
+id = "compute"
+title = "Compute & Silicon"
+about = "The hardware every model runs on, and why it shapes what AI can do."
+planned = []
+
+[[stages]]
+id = "models"
+title = "Foundation Models"
+about = "How large models are built and trained, and what makes each kind different."
+planned = ["Frontier LLMs", "Reasoning Models", "Multimodal Models", "Open-Weight Models"]
+
+[[stages]]
+id = "grounding"
+title = "Grounding & Memory"
+about = "Giving models your own facts, and helping them remember."
+planned = ["Vector Databases", "Long Context", "Agent Memory"]
+
+[[stages]]
+id = "protocols"
+title = "Protocols & Tooling"
+about = "How models call tools and connect to other systems."
+planned = ["Function Calling", "MCP", "Agent-to-Agent (A2A)"]
+
+[[stages]]
+id = "agents"
+title = "Agentic Orchestration"
+about = "Turning models into agents that plan, act and work together."
+planned = ["Agentic AI", "LangChain", "LangGraph", "Multi-Agent Systems"]
+
+[[stages]]
+id = "applications"
+title = "Applications & Surfaces"
+about = "Where AI meets people: chat, coding assistants, voice and more."
+planned = ["Chat Assistants", "Coding Agents", "Voice Agents"]
+
+[[stages]]
+id = "trust"
+title = "Trust, Ops & Governance"
+about = "Keeping AI safe, measured and accountable once it's in use."
+planned = ["Human-in-the-Loop", "Guardrails", "Observability", "AI Governance"]

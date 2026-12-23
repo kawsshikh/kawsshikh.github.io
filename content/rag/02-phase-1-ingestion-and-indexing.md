@@ -2,6 +2,8 @@
 
 ## 1.1 Gather
 
+<!-- description: RAG data ingestion explained: static, incremental and real-time syncing, content hashes, deletions, permissions and the metadata to capture. -->
+
 Your family's requests came as a Word doc, an Excel sheet, a link, a PDF, and a few texts. Real company knowledge is just as messy. Gather (also called ingestion) collects information from every format people actually use. If the right information never makes it in, nothing later in the pipeline can find it.
 
 | Source | Examples | Watch out for |
@@ -71,6 +73,8 @@ Why hashes, not "last modified" dates? Dates change when a file is re-saved, cop
 
 ## 1.2 Parse
 
+<!-- description: Document parsing for RAG: extract text from PDFs, scans, tables and spreadsheets without losing structure, and choose the right parser. -->
+
 ![A machine turning letters, spreadsheets, web pages, and chats into one common format](images/06-parse-common-format.jpeg)
 
 Open Mom's Word doc or your brother's PDF in Notepad and you'll see gibberish. Every file type packs its data differently. It's like getting letters in five languages: before you can compare them, you translate each into a common language, without losing which parts were headings, lists, or tables. That translation is parsing.
@@ -117,6 +121,8 @@ A common pattern: a fast parser for simple files, a heavy one only for scans and
 - Carry Gather's ID and hash with every piece, and log failures.
 
 ## 1.3 Clean & Label
+
+<!-- description: How to clean documents and add metadata labels for RAG: remove noise and duplicates, avoid over-cleaning, and make filtering possible. -->
 
 ![Crossing out clutter on documents with a red marker and adding sticky-note labels](images/07-clean-and-label.jpeg)
 
@@ -169,6 +175,8 @@ Three ways to create labels: rules (folder or file names; free but needs tidy so
 - Rules first, LLMs for the rest, from a fixed list of values.
 
 ## 1.4 Chunk
+
+<!-- description: RAG chunking strategies compared: fixed-size, overlap, document-aware, semantic and parent-child chunking, with examples of what each gets wrong. -->
 
 ![Scissors splitting Apple from Watch: one partner gives an apple, the other wanted the watch](images/08-chunk-apple-vs-watch.jpeg)
 
@@ -262,6 +270,8 @@ Now both vector search and keyword search can connect it to "What did Mom want?"
 
 ## 1.5 Embed
 
+<!-- description: What are embeddings? How text becomes vectors that capture meaning, how cosine similarity works, and how to choose an embedding model for RAG. -->
+
 ![An alien holding up a picture of a glass of water so its meaning is understood](images/09-embed-alien-water.jpeg)
 
 Say you've perfected every human language. An alien lands in your backyard and says: "bIQ." You've never heard it. You freeze, it stares, and a few minutes later it collapses. First contact, ruined.
@@ -308,6 +318,8 @@ Also check: max input length (longer chunks get silently cut off), language supp
 
 ## 1.6 Store & Index
 
+<!-- description: Vector stores and indexes explained: how Flat, IVF and HNSW search work, their trade-offs in speed, accuracy and memory, and which to choose. -->
+
 Back to 5th-grade math. Ten points: (1,10), (3,5), (6,8), (10,44), (11,75), (13,44), (56,34), (11,21), (98,10), (46,89). Which is closest to (99, 43)? With a calculator, you measure all ten and pick the smallest: (98, 10). Now, closest to (34, 55)? Start over: ten more calculations.
 
 But plot them on a chart, and you'd just glance near (34, 55) and measure the few points there. A vector store is that chart: every chunk plotted on the map of meaning, with hundreds of dimensions instead of 2 and millions of points instead of 10.
@@ -343,6 +355,8 @@ Back to our 10 points: if (98, 10) lands in a cluster IVF doesn't search, IVF an
 - Filter on labels before searching, and use the source ID to delete cleanly.
 
 ## Phase 1 Recap
+
+<!-- description: A quick recap of RAG ingestion and indexing: gather, parse, clean and label, chunk, embed, then store and index, with one lesson from each step. -->
 
 | Step | Family version | One-line lesson |
 | --- | --- | --- |
